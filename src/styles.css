@@ -24,3 +24,9 @@
 .photo-actions{display:flex;flex-direction:column;gap:8px;align-items:flex-start;min-width:0}
 .photo-actions .field-hint{margin-top:2px}
 @media(max-width:767px){.photo-preview,.photo-empty{width:76px;height:76px}.photo-picker{gap:12px;padding:12px}}
+.register-totals{grid-template-columns:repeat(3,minmax(0,1fr))}
+.register table{font-size:12.5px}
+.register th,.register td{padding:8px 10px;white-space:nowrap}
+.register .item-photo,.register .photo-placeholder{width:32px;height:32px}
+.register-name{display:flex;align-items:center;gap:8px;min-width:160px}
+.register tfoot th,.register tfoot td{font-weight:600;border-top:2px solid var(--border);background:var(--muted)}

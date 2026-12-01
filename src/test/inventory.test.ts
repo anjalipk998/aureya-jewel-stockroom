@@ -13,3 +13,15 @@ describe('inventory rules',()=>{
  it('rejects photos over 5 MB',()=>expect(photoError('image/jpeg',maxPhotoBytes+1)).toBe('Photo must be 5 MB or smaller.'));
  it('accepts a photo exactly at the size limit',()=>expect(photoError('image/jpeg',maxPhotoBytes)).toBe(''));
 });
+import { registerRow } from '@/lib/inventory';
+describe('register row', () => {
+  it('totals cash and profit across multiple sales with weighted average price', () => {
+    const r = registerRow('a', [
+      { item_id:'a', quantity:2, unit_price:500, cost_price:300, payment:'Cash' },
+      { item_id:'a', quantity:1, unit_price:800, cost_price:300, payment:'GPay' },
+      { item_id:'b', quantity:5, unit_price:100, cost_price:50, payment:'Cash' },
+    ]);
+    expect(r.cash).toBe(1800); expect(r.profit).toBe(900); expect(r.avgPrice).toBe(600); expect(r.modes).toEqual(['GPay','Cash']);
+  });
+  it('shows no sold price when unsold', () => { expect(registerRow('x', []).avgPrice).toBeNull(); });
+});

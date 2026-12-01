@@ -34,3 +34,4 @@ use the editor.
 - Use authenticated browser Data API calls under owner-scoped RLS; the database sale trigger locks stock and snapshots costs atomically to prevent overselling and profit changes.
 - Soft-delete inventory items to preserve historical sale records and totals; never delete sale snapshots when an item is removed.
 - Store uploaded jewellery photos in private Cloud Storage owner folders and display signed URLs; never expose other owners' files.
+- Stock data access goes only through the `StockRepository` interface in `src/data/`; UI never imports the backend client for items/sales/photos — so the backend can be swapped for the planned Spring Boot REST API.
