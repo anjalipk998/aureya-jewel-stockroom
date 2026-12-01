@@ -30,6 +30,7 @@ export type Database = {
           sold: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           code?: string
@@ -78,6 +79,7 @@ export type Database = {
           unit_price: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           cost_price?: number
@@ -123,7 +125,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      next_aj_code: { Args: never; Returns: string }
+      next_aj_code: { Args: Record<PropertyKey, never>; Returns: string }
     }
     Enums: {
       [_ in never]: never
